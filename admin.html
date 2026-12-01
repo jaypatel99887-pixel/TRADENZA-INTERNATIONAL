@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- Primary SEO Meta Tags -->
-  <title>Admin Portal | Tradenza International Lead Management</title>
+  <title>Founder Portal | Tradenza International Executive Lead Desk</title>
   <meta name="title" content="Tradenza International Private Limited | Global Import Export & Sourcing">
   <meta name="description" content="Tradenza International connects global buyers with reliable Indian suppliers through international sourcing, import-export and B2B trade facilitation.">
   <meta name="keywords" content="Import Export Company India, Indian Exporters, Import Export Services, Global Sourcing India, Indian Suppliers, Product Sourcing India, B2B Sourcing India, Export Sourcing Company, International Trade Company, Import Export Business India">
@@ -203,7 +203,7 @@
           <a href="/suppliers" class="py-2.5 px-3 rounded-xl font-semibold text-[#FAF5F6] hover:bg-[#2A1F22] hover:text-[#EAA6B1]">Supplier Registration</a>
           <a href="/rfq" class="py-2.5 px-3 rounded-xl font-semibold text-[#FAF5F6] hover:bg-[#2A1F22] hover:text-[#EAA6B1]">Request a Quote (RFQ)</a>
           <a href="/contact" class="py-2.5 px-3 rounded-xl font-semibold text-[#FAF5F6] hover:bg-[#2A1F22] hover:text-[#EAA6B1]">Contact &amp; Trade Desk</a>
-          <a href="/admin" class="py-2.5 px-3 rounded-xl font-semibold text-[#C9BABE] hover:text-[#EAA6B1] text-xs mt-4 border-t border-[#5C3A40]/40">Admin Portal</a>
+          <a href="/admin" class="py-2.5 px-3 rounded-xl font-semibold text-[#C9BABE] hover:text-[#EAA6B1] text-xs mt-4 border-t border-[#5C3A40]/40">Founder Portal (Restricted)</a>
         </nav>
       </div>
 
@@ -221,139 +221,243 @@
   <!-- Main Body Content -->
   <main class="flex-grow">
     
-<!-- Admin Dashboard Header -->
-<section class="bg-[#0E090A] text-white py-10 border-b border-[#EAA6B1]/20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<!-- ==========================================
+     FOUNDER-ONLY AUTHENTICATION GATE
+     ========================================== -->
+<section id="founderLoginGate" class="min-h-[78vh] bg-[#0E090A] flex items-center justify-center py-16 px-4 relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(234,166,177,0.14)_0%,transparent_60%)] pointer-events-none"></div>
+
+  <div class="max-w-md w-full bg-[#191214] border border-[#EAA6B1]/35 rounded-2xl p-7 sm:p-9 shadow-2xl relative z-10">
+    <!-- Security Shield Emblem -->
+    <div class="text-center space-y-2 mb-7">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-[#22181B] border border-[#EAA6B1]/40 flex items-center justify-center text-[#EAA6B1] shadow-lg mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22181B] border border-[#EAA6B1]/30 text-[#FCE6E9] text-[10px] font-extrabold uppercase tracking-widest">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#EAA6B1] animate-pulse"></span>
+        Founder-Only Restricted Portal
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white font-serif tracking-tight">
+        Executive Admin Access
+      </h1>
+      <p class="text-xs text-[#C9BABE] leading-relaxed">
+        Restricted strictly to the Founder of <strong class="text-[#FCE6E9]">Tradenza International Private Limited</strong>. Enter your Founder ID and Password to unlock trade leads &amp; inquiries.
+      </p>
+    </div>
+
+    <!-- Error Alert -->
+    <div id="founderAuthError" class="hidden mb-5 p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 text-xs font-medium flex items-center gap-2">
+      <svg class="w-4 h-4 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span id="founderAuthErrorText">Invalid Founder ID or Password.</span>
+    </div>
+
+    <!-- Founder Login Form -->
+    <form id="founderLoginForm" class="space-y-4">
       <div>
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#EAA6B1] animate-pulse"></span>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#EAA6B1]">Trade Management Desk</span>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 font-serif">
-          Lead &amp; Inquiry Administration
-        </h1>
-        <p class="text-xs text-[#C9BABE]">
-          Tradenza International Private Limited &bull; Database Storage Active
-        </p>
+        <label for="founderIdInput" class="block text-xs font-bold uppercase tracking-wider text-[#FAF5F6] mb-1.5">
+          Founder ID *
+        </label>
+        <input type="text"
+               id="founderIdInput"
+               name="founder_id"
+               required
+               autocomplete="username"
+               placeholder="Enter Founder ID"
+               class="w-full text-sm px-4 py-3 rounded-xl form-input-luxury">
       </div>
 
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-3">
-        <button id="adminRefreshBtn" type="button" class="btn-dark-outline px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors">
-          <svg class="w-4 h-4 text-[#EAA6B1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-          </svg>
-          <span>Refresh Data</span>
-        </button>
-
-        <button id="adminExportBtn" type="button" class="btn-rose-gold px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-md">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-          </svg>
-          <span>Export CSV</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Analytics Stats Cards -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-8">
-      <div class="p-3.5 bg-[#191214] border border-[#5C3A40]/50 rounded-xl">
-        <span class="text-xs uppercase font-bold text-[#EDE4E5] tracking-wider">Total Leads</span>
-        <div id="statTotal" class="text-2xl font-black text-white mt-1">...</div>
-      </div>
-      <div class="p-3.5 bg-[#191214] border border-blue-500/30 rounded-xl">
-        <span class="text-xs uppercase font-bold text-blue-300 tracking-wider">New (Pending)</span>
-        <div id="statNew" class="text-2xl font-black text-blue-300 mt-1">...</div>
-      </div>
-      <div class="p-3.5 bg-[#191214] border border-[#EAA6B1]/40 rounded-xl">
-        <span class="text-xs uppercase font-bold text-[#FCE6E9] tracking-wider">RFQs</span>
-        <div id="statRfq" class="text-2xl font-black text-[#FCE6E9] mt-1">...</div>
-      </div>
-      <div class="p-3.5 bg-[#191214] border border-cyan-500/30 rounded-xl">
-        <span class="text-xs uppercase font-bold text-cyan-300 tracking-wider">Buyer Desk</span>
-        <div id="statBuyer" class="text-2xl font-black text-cyan-300 mt-1">...</div>
-      </div>
-      <div class="p-3.5 bg-[#191214] border border-emerald-500/30 rounded-xl">
-        <span class="text-xs uppercase font-bold text-emerald-300 tracking-wider">Suppliers</span>
-        <div id="statSupplier" class="text-2xl font-black text-emerald-300 mt-1">...</div>
-      </div>
-      <div class="p-3.5 bg-[#191214] border border-amber-500/30 rounded-xl">
-        <span class="text-xs uppercase font-bold text-amber-300 tracking-wider">Contact Msg</span>
-        <div id="statContact" class="text-2xl font-black text-amber-300 mt-1">...</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Admin Management Controls & Table -->
-<section class="py-8 bg-[#120D0E] min-h-[600px]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <div class="bg-[#191214] rounded-2xl shadow-2xl border border-[#EAA6B1]/30 overflow-hidden">
-      
-      <!-- Filter Bar -->
-      <div class="p-4 sm:p-6 border-b border-[#5C3A40]/40 bg-[#1E1517] flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
-        
-        <!-- Type Filter Buttons -->
-        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none text-xs">
-          <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-bold bg-[#EAA6B1] text-[#120D0E] transition-colors shrink-0" data-type="all">All Inquiries</button>
-          <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="rfq">RFQs Only</button>
-          <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="buyer">Buyer Requirements</button>
-          <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="supplier">Supplier Applications</button>
-          <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="contact">Contact Messages</button>
-        </div>
-
-        <!-- Search & Status Select -->
-        <div class="flex items-center gap-3">
-          <select id="adminStatusFilter" class="text-xs font-semibold px-3 py-2 rounded-xl form-input-luxury">
-            <option value="all">All Statuses</option>
-            <option value="New">New</option>
-            <option value="Contacted">Contacted</option>
-            <option value="Qualified">Qualified</option>
-            <option value="Closed">Closed</option>
-          </select>
-
-          <div class="relative w-full sm:w-64">
-            <input type="text" id="adminSearchInput" placeholder="Search leads by name, email, product..." class="w-full text-xs pl-8 pr-3 py-2 rounded-xl form-input-luxury">
-            <svg class="w-3.5 h-3.5 text-[#A8989B] absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      <div>
+        <label for="founderPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-[#FAF5F6] mb-1.5">
+          Founder Password *
+        </label>
+        <div class="relative">
+          <input type="password"
+                 id="founderPasswordInput"
+                 name="password"
+                 required
+                 autocomplete="current-password"
+                 placeholder="Enter Founder Password"
+                 class="w-full text-sm pl-4 pr-11 py-3 rounded-xl form-input-luxury">
+          <button type="button"
+                  id="toggleFounderPassword"
+                  aria-label="Show or hide password"
+                  class="absolute right-3 top-3 text-[#A8989B] hover:text-[#EAA6B1] transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
             </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit"
+              id="founderLoginBtn"
+              class="btn-rose-gold w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 mt-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+        </svg>
+        <span>Unlock Founder Portal</span>
+      </button>
+    </form>
+
+    <div class="mt-6 pt-5 border-t border-[#5C3A40]/40 text-center">
+      <a href="/" class="text-xs text-[#A8989B] hover:text-[#EAA6B1] transition-colors font-medium">
+        &larr; Return to Tradenza Public Website
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     FOUNDER-ONLY ADMIN DASHBOARD (HIDDEN UNTIL AUTHENTICATED)
+     ========================================== -->
+<div id="adminDashboardSection" class="hidden">
+  <!-- Admin Dashboard Header -->
+  <section class="bg-[#0E090A] text-white py-10 border-b border-[#EAA6B1]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#EAA6B1]">Founder Executive Desk</span>
+            <span id="founderSessionBadge" class="px-2 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold">VERIFIED</span>
           </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 font-serif">
+            Lead &amp; Inquiry Administration
+          </h1>
+          <p class="text-xs text-[#C9BABE]">
+            Tradenza International Private Limited &bull; Founder-Only Management Session Active
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="adminRefreshBtn" type="button" class="btn-dark-outline px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4 text-[#EAA6B1]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Refresh Data</span>
+          </button>
+
+          <button id="adminExportBtn" type="button" class="btn-rose-gold px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+
+          <button id="founderLogoutBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold border border-red-500/40 bg-red-950/30 text-red-300 hover:bg-red-950/60 flex items-center gap-1.5 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+            <span>Lock / Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Analytics Stats Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-8">
+        <div class="p-3.5 bg-[#191214] border border-[#5C3A40]/50 rounded-xl">
+          <span class="text-xs uppercase font-bold text-[#EDE4E5] tracking-wider">Total Leads</span>
+          <div id="statTotal" class="text-2xl font-black text-white mt-1">...</div>
+        </div>
+        <div class="p-3.5 bg-[#191214] border border-blue-500/30 rounded-xl">
+          <span class="text-xs uppercase font-bold text-blue-300 tracking-wider">New (Pending)</span>
+          <div id="statNew" class="text-2xl font-black text-blue-300 mt-1">...</div>
+        </div>
+        <div class="p-3.5 bg-[#191214] border border-[#EAA6B1]/40 rounded-xl">
+          <span class="text-xs uppercase font-bold text-[#FCE6E9] tracking-wider">RFQs</span>
+          <div id="statRfq" class="text-2xl font-black text-[#FCE6E9] mt-1">...</div>
+        </div>
+        <div class="p-3.5 bg-[#191214] border border-cyan-500/30 rounded-xl">
+          <span class="text-xs uppercase font-bold text-cyan-300 tracking-wider">Buyer Desk</span>
+          <div id="statBuyer" class="text-2xl font-black text-cyan-300 mt-1">...</div>
+        </div>
+        <div class="p-3.5 bg-[#191214] border border-emerald-500/30 rounded-xl">
+          <span class="text-xs uppercase font-bold text-emerald-300 tracking-wider">Suppliers</span>
+          <div id="statSupplier" class="text-2xl font-black text-emerald-300 mt-1">...</div>
+        </div>
+        <div class="p-3.5 bg-[#191214] border border-amber-500/30 rounded-xl">
+          <span class="text-xs uppercase font-bold text-amber-300 tracking-wider">Contact Msg</span>
+          <div id="statContact" class="text-2xl font-black text-amber-300 mt-1">...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Management Controls & Table -->
+  <section class="py-8 bg-[#120D0E] min-h-[600px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-[#191214] rounded-2xl shadow-2xl border border-[#EAA6B1]/30 overflow-hidden">
+        
+        <!-- Filter Bar -->
+        <div class="p-4 sm:p-6 border-b border-[#5C3A40]/40 bg-[#1E1517] flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+          
+          <!-- Type Filter Buttons -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none text-xs">
+            <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-bold bg-[#EAA6B1] text-[#120D0E] transition-colors shrink-0" data-type="all">All Inquiries</button>
+            <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="rfq">RFQs Only</button>
+            <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="buyer">Buyer Requirements</button>
+            <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="supplier">Supplier Applications</button>
+            <button class="admin-type-filter px-3.5 py-1.5 rounded-xl font-semibold bg-[#2A1F22] text-[#EDE4E5] hover:border-[#EAA6B1] transition-colors shrink-0" data-type="contact">Contact Messages</button>
+          </div>
+
+          <!-- Search & Status Select -->
+          <div class="flex items-center gap-3">
+            <select id="adminStatusFilter" class="text-xs font-semibold px-3 py-2 rounded-xl form-input-luxury">
+              <option value="all">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Closed">Closed</option>
+            </select>
+
+            <div class="relative w-full sm:w-64">
+              <input type="text" id="adminSearchInput" placeholder="Search leads by name, email, product..." class="w-full text-xs pl-8 pr-3 py-2 rounded-xl form-input-luxury">
+              <svg class="w-3.5 h-3.5 text-[#A8989B] absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Record count -->
+        <div class="px-6 py-2.5 bg-[#171011] text-[11px] font-semibold text-[#A8989B] border-b border-[#5C3A40]/30 flex justify-between items-center">
+          <span id="filteredCount">Loading records...</span>
+          <span class="text-[#EAA6B1]">Status Workflow: New &rarr; Contacted &rarr; Qualified &rarr; Closed</span>
+        </div>
+
+        <!-- Submissions Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#1E1517] border-b border-[#5C3A40]/40 text-xs font-bold uppercase tracking-wider text-[#FAF5F6]">
+                <th class="py-3.5 px-4">ID</th>
+                <th class="py-3.5 px-4">Date</th>
+                <th class="py-3.5 px-4">Type</th>
+                <th class="py-3.5 px-4">Lead / Company</th>
+                <th class="py-3.5 px-4">Product / Scope</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="submissionsTableBody" class="divide-y divide-[#59383C]/20 text-xs">
+              <!-- Dynamic Rows rendered by admin.js -->
+            </tbody>
+          </table>
         </div>
 
       </div>
 
-      <!-- Record count -->
-      <div class="px-6 py-2.5 bg-[#171011] text-[11px] font-semibold text-[#A8989B] border-b border-[#5C3A40]/30 flex justify-between items-center">
-        <span id="filteredCount">Loading records...</span>
-        <span class="text-[#EAA6B1]">Status Workflow: New &rarr; Contacted &rarr; Qualified &rarr; Closed</span>
-      </div>
-
-      <!-- Submissions Table -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-[#1E1517] border-b border-[#5C3A40]/40 text-xs font-bold uppercase tracking-wider text-[#FAF5F6]">
-              <th class="py-3.5 px-4">ID</th>
-              <th class="py-3.5 px-4">Date</th>
-              <th class="py-3.5 px-4">Type</th>
-              <th class="py-3.5 px-4">Lead / Company</th>
-              <th class="py-3.5 px-4">Product / Scope</th>
-              <th class="py-3.5 px-4">Status</th>
-              <th class="py-3.5 px-4 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="submissionsTableBody" class="divide-y divide-[#59383C]/20 text-xs">
-            <!-- Dynamic Rows rendered by admin.js -->
-          </tbody>
-        </table>
-      </div>
-
     </div>
-
-  </div>
-</section>
+  </section>
+</div>
 
 <!-- Detail Modal / Drawer -->
 <div id="leadDetailModal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
@@ -478,7 +582,7 @@
             <li><a href="/suppliers" class="hover:text-[#FCE6E9] transition-colors font-medium text-[#FAF5F6]">For Indian Suppliers</a></li>
             <li><a href="/rfq" class="hover:text-[#FCE6E9] transition-colors">Request a Quote (RFQ)</a></li>
             <li><a href="/contact" class="hover:text-[#FCE6E9] transition-colors">Trade Facilitation Support</a></li>
-            <li><a href="/admin" class="hover:text-[#EAA6B1] transition-colors text-xs text-[#A8989B] pt-2 block">Admin Login</a></li>
+            <li><a href="/admin" class="hover:text-[#EAA6B1] transition-colors text-xs text-[#A8989B] pt-2 block">Founder Login</a></li>
           </ul>
         </div>
 
