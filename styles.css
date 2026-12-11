@@ -141,20 +141,20 @@ body.theme-dark .site-header {
 }
 
 .brand-logo {
-  width: 50px;
-  height: 50px;
-  border-radius: 13px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   object-fit: cover;
   flex-shrink: 0;
   display: block;
-  border: 1px solid rgba(234, 166, 177, 0.45);
-  box-shadow: 0 4px 14px rgba(18, 13, 14, 0.28);
+  border: 1px solid rgba(234, 166, 177, 0.48);
+  box-shadow: 0 3px 10px rgba(18, 13, 14, 0.24);
 }
 
 .footer-brand-logo {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
 }
 
 .brand-text {
@@ -1008,6 +1008,7 @@ body.theme-dark .scroll-ring-btn {
   width: min(600px, 100%);
   max-height: 92vh;
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--cream);
   color: var(--ink);
   border-radius: 22px;
@@ -1030,14 +1031,14 @@ body.theme-dark .scroll-ring-btn {
 }
 
 .modal-logo {
-  width: 62px;
-  height: 62px;
-  border-radius: 15px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   object-fit: cover;
   flex-shrink: 0;
   display: block;
-  border: 1px solid rgba(234, 166, 177, 0.45);
-  box-shadow: 0 6px 18px rgba(18, 13, 14, 0.22);
+  border: 1px solid rgba(234, 166, 177, 0.48);
+  box-shadow: 0 4px 14px rgba(18, 13, 14, 0.2);
 }
 
 .modal-head h3 {
@@ -1075,7 +1076,7 @@ body.theme-dark .scroll-ring-btn {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   margin-bottom: 14px;
 }
@@ -1084,6 +1085,7 @@ body.theme-dark .scroll-ring-btn {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .form-grid span {
@@ -1096,6 +1098,9 @@ body.theme-dark .scroll-ring-btn {
 
 .form-grid select,
 .form-grid input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 40px;
   padding: 0 11px;
   border-radius: 10px;
@@ -1104,6 +1109,9 @@ body.theme-dark .scroll-ring-btn {
   font-family: var(--font-body);
   font-size: 0.85rem;
   color: var(--ink);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .estimate-box {
@@ -1613,8 +1621,8 @@ body.theme-dark .scroll-ring-btn {
 }
 
 .hub-section {
-  padding: clamp(56px, 8vh, 96px) clamp(20px, 5vw, 64px);
-  scroll-margin-top: 72px;
+  padding: clamp(38px, 5vh, 56px) clamp(18px, 4vw, 48px);
+  scroll-margin-top: 68px;
 }
 
 .hub-section.surface-alt {
@@ -1623,109 +1631,109 @@ body.theme-dark .scroll-ring-btn {
 }
 
 .hub-container {
-  max-width: 1260px;
+  max-width: 1160px;
   margin: 0 auto;
 }
 
 .hub-head {
-  max-width: 720px;
-  margin-bottom: 34px;
+  max-width: 660px;
+  margin-bottom: 22px;
 }
 
 .hub-head.mt-large {
-  margin-top: 64px;
+  margin-top: 38px;
 }
 
 .hub-h2 {
-  margin: 8px 0 12px;
+  margin: 6px 0 8px;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.85rem, 3.6vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
 
 .hub-sub,
 .hub-p {
-  margin: 0 0 14px;
-  font-size: 0.96rem;
-  line-height: 1.65;
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.55;
   color: #d8ccd0;
 }
 
 .mission-quote {
-  margin: 18px 0 0;
-  padding: 16px 20px;
+  margin: 12px 0 0;
+  padding: 12px 16px;
   border-left: 3px solid var(--rose-gold);
   background: rgba(234, 166, 177, 0.08);
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 10px 10px 0;
   color: var(--rose-tint);
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   font-style: italic;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 /* About Us Grid */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(28px, 5vw, 64px);
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(20px, 3.5vw, 44px);
   align-items: start;
 }
 
 .about-pillars {
   display: grid;
-  gap: 14px;
+  gap: 10px;
 }
 
 .pillar-num-card {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   align-items: flex-start;
-  padding: 18px 20px;
-  border-radius: 16px;
+  padding: 13px 15px;
+  border-radius: 13px;
   background: var(--obsidian-surface);
   border: 1px solid rgba(234, 166, 177, 0.22);
 }
 
 .num-tag {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   background: rgba(234, 166, 177, 0.14);
   border: 1px solid rgba(234, 166, 177, 0.35);
   color: var(--rose-gold);
   font-family: var(--font-condensed);
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .pillar-num-card h4 {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-family: var(--font-condensed);
-  font-size: 1rem;
+  font-size: 0.92rem;
   color: #ffffff;
 }
 
 .pillar-num-card p {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.8rem;
+  line-height: 1.45;
   color: #cbbbc0;
 }
 
 .commitment-bar {
-  margin-top: 32px;
-  padding: 18px 22px;
-  border-radius: 16px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border-radius: 12px;
   background: rgba(234, 166, 177, 0.06);
   border: 1px solid rgba(234, 166, 177, 0.24);
-  font-size: 0.86rem;
-  line-height: 1.6;
+  font-size: 0.8rem;
+  line-height: 1.5;
   color: #d8ccd0;
 }
 
@@ -1738,48 +1746,48 @@ body.theme-dark .scroll-ring-btn {
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  gap: 12px;
 }
 
 .step-card {
-  padding: 22px;
-  border-radius: 18px;
+  padding: 16px;
+  border-radius: 14px;
   background: var(--obsidian);
   border: 1px solid rgba(234, 166, 177, 0.22);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .step-num {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   color: var(--rose-gold);
 }
 
 .step-card h3 {
   margin: 0;
   font-family: var(--font-condensed);
-  font-size: 1.12rem;
+  font-size: 0.98rem;
   color: #ffffff;
 }
 
 .step-card p {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.55;
+  font-size: 0.8rem;
+  line-height: 1.45;
   color: #cbbbc0;
 }
 
 .step-tag {
   display: inline-block;
-  margin-top: 6px;
+  margin-top: 4px;
   font-family: var(--font-condensed);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--rose-gold);
 }
@@ -1787,27 +1795,27 @@ body.theme-dark .scroll-ring-btn {
 .why-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 12px;
 }
 
 .why-card {
-  padding: 22px;
-  border-radius: 16px;
+  padding: 16px;
+  border-radius: 13px;
   background: var(--obsidian);
   border: 1px solid rgba(234, 166, 177, 0.18);
 }
 
 .why-card h4 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--font-condensed);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   color: var(--rose-gold);
 }
 
 .why-card p {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.55;
+  font-size: 0.8rem;
+  line-height: 1.45;
   color: #d8ccd0;
 }
 
@@ -1944,66 +1952,66 @@ body.theme-dark .scroll-ring-btn {
 /* Global Corridors & India Gateways */
 .corridors-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
 }
 
 .corridor-card {
-  padding: 20px;
-  border-radius: 16px;
+  padding: 14px;
+  border-radius: 13px;
   background: var(--obsidian);
   border: 1px solid rgba(234, 166, 177, 0.2);
 }
 
 .corridor-region {
   font-family: var(--font-condensed);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--rose-gold);
 }
 
 .corridor-card h4 {
-  margin: 6px 0 6px;
+  margin: 4px 0 4px;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 0.98rem;
   color: #ffffff;
 }
 
 .corridor-card p {
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.76rem;
+  line-height: 1.4;
   color: #cbbbc0;
 }
 
 .india-gateways {
-  margin-top: 28px;
+  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 12px;
 }
 
 .gateway-item {
-  padding: 16px 18px;
-  border-radius: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
   background: rgba(234, 166, 177, 0.08);
   border: 1px solid rgba(234, 166, 177, 0.26);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .gateway-item strong {
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   color: #ffffff;
 }
 
 .gateway-item span {
   font-family: var(--font-condensed);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
   color: var(--rose-gold);
   text-transform: uppercase;
 }
@@ -2011,12 +2019,12 @@ body.theme-dark .scroll-ring-btn {
 /* Buyers & Suppliers Desks */
 .desk-tabs {
   display: inline-flex;
-  gap: 8px;
-  padding: 6px;
+  gap: 6px;
+  padding: 5px;
   border-radius: 999px;
   background: var(--obsidian-surface);
   border: 1px solid rgba(234, 166, 177, 0.24);
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .desk-tab {
@@ -2024,10 +2032,10 @@ body.theme-dark .scroll-ring-btn {
   background: transparent;
   color: #d8ccd0;
   font-family: var(--font-condensed);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 10px 20px;
+  padding: 8px 16px;
   border-radius: 999px;
   cursor: pointer;
 }
@@ -2040,7 +2048,7 @@ body.theme-dark .scroll-ring-btn {
 .desk-panel {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  gap: clamp(28px, 4.5vw, 56px);
+  gap: clamp(20px, 3.5vw, 40px);
   align-items: start;
 }
 
@@ -2050,51 +2058,51 @@ body.theme-dark .scroll-ring-btn {
 
 .desk-checklist {
   list-style: none;
-  margin: 18px 0 22px;
+  margin: 12px 0 16px;
   padding: 0;
   display: grid;
-  gap: 10px;
-  font-size: 0.9rem;
+  gap: 7px;
+  font-size: 0.84rem;
   color: #f6f1f2;
 }
 
 .desk-form {
-  padding: 26px;
-  border-radius: 20px;
+  padding: 20px;
+  border-radius: 16px;
   background: var(--obsidian-surface);
   border: 1px solid rgba(234, 166, 177, 0.28);
 }
 
 .desk-form h3 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   color: #ffffff;
 }
 
 .form-sub {
-  margin: 0 0 18px;
-  font-size: 0.85rem;
+  margin: 0 0 14px;
+  font-size: 0.8rem;
   color: #cbbbc0;
 }
 
 .desk-form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .hub-input {
   width: 100%;
-  height: 42px;
-  padding: 0 14px;
-  border-radius: 10px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
   border: 1px solid rgba(234, 166, 177, 0.26);
   background: rgba(18, 13, 14, 0.85);
   color: #ffffff;
   font-family: var(--font-body);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .hub-input::placeholder {
@@ -2102,10 +2110,10 @@ body.theme-dark .scroll-ring-btn {
 }
 
 .hub-textarea {
-  height: 86px;
-  padding: 12px 14px;
+  height: 70px;
+  padding: 10px 12px;
   resize: vertical;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .btn-rose-solid {
@@ -2146,16 +2154,16 @@ body.theme-dark .scroll-ring-btn {
 /* Footer */
 .hub-footer {
   background: #0a0708;
-  padding: 54px clamp(20px, 6vw, 84px) 34px clamp(84px, 7vw, 108px);
+  padding: 38px clamp(20px, 6vw, 72px) 26px clamp(80px, 7vw, 100px);
   border-top: 1px solid rgba(234, 166, 177, 0.22);
-  scroll-margin-top: 72px;
+  scroll-margin-top: 68px;
 }
 
 .footer-top {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 36px;
-  margin-bottom: 32px;
+  gap: 28px;
+  margin-bottom: 22px;
 }
 
 .footer-logo-row {

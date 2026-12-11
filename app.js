@@ -344,15 +344,17 @@ function render(nowMs) {
     drawDarkHorizon(ctx, vw, vh, darkRise, highwayFade, p);
   }
 
-  // Aspect-ratio-aware layout mode & scaling across TV (4K/1080p), Laptop, iPad, and Mobile
+  // Restored compact vehicle ratios across Laptop, TV (4K/1080p), iPad, and Mobile
   const isStackedLayout = vw < 900 && vh > 500;
-  const landscapeFit = Math.max(0.58, Math.min(vw / 1280, vh / 720, 2.8));
-  const portraitFit = Math.max(0.6, Math.min(vw / 520, vh / 840, 1.35));
+  const tvBoost = vw >= 1700 ? Math.min(vw / 1440, 1.85) : 1;
+  const portraitFit = Math.max(0.62, Math.min(vw / 520, vh / 860, 1.15));
 
-  const baseTruckScale = isStackedLayout ? portraitFit * 1.12 : landscapeFit * 1.48;
+  const baseTruckScale = isStackedLayout
+    ? Math.max(0.64, vw / 540)
+    : Math.min(vw / 780, 1.15) * tvBoost;
   const sideTruckFadeOut = 1 - smoothstep(0.14, 0.19, p);
   if (sideTruckFadeOut > 0.01) {
-    const truckY = lerp(isStackedLayout ? vh * 0.57 : vh * 0.55, vh * 0.39, smoothstep(0.04, 0.14, p));
+    const truckY = lerp(isStackedLayout ? vh * 0.56 : vh * 0.54, vh * 0.39, smoothstep(0.04, 0.14, p));
     const truckX = lerp(vw * 0.5, vw * 0.52, smoothstep(0, 0.14, p));
     drawSideTruck(ctx, truckX, truckY, baseTruckScale, p * 45, sideTruckFadeOut);
   }
@@ -364,12 +366,16 @@ function render(nowMs) {
     const rotProgress = smoothstep(0.18, 0.28, p);
     const angle = lerp(-Math.PI * 0.5, 0, rotProgress);
     const truckY = lerp(vh * 0.44, vh * 0.52, rotProgress) - smoothstep(0.35, 0.42, p) * vh * 0.45;
-    const highwayTruckScale = isStackedLayout ? portraitFit * 0.72 : landscapeFit * 0.92;
-    const scale = lerp(baseTruckScale * 1.02, highwayTruckScale, rotProgress);
+    const highwayTruckScale = isStackedLayout
+      ? portraitFit * 0.72
+      : Math.min(vw / 950, 0.86) * tvBoost;
+    const scale = lerp(baseTruckScale * 1.05, highwayTruckScale, rotProgress);
     drawTopDownTruck(ctx, vw * 0.5, truckY, scale, angle, topTruckAlpha);
   }
 
-  const shipScale = isStackedLayout ? portraitFit * 0.96 : landscapeFit * 1.32;
+  const shipScale = isStackedLayout
+    ? Math.max(0.75, vw / 480)
+    : Math.min(vw / 820, 1.18) * tvBoost;
   const shipProgress = clamp01((p - 0.38) / 0.30);
   const shipY = lerp(vh * 0.72, vh * 0.24, shipProgress);
   if (oceanAlpha > 0.01) {
@@ -381,7 +387,9 @@ function render(nowMs) {
     const airProgress = clamp01((p - 0.65) / 0.18);
     drawSkyBackdrop(ctx, vw, vh, skyAlpha, time, airProgress);
 
-    const planeScale = isStackedLayout ? portraitFit * 0.92 : landscapeFit * 1.38;
+    const planeScale = isStackedLayout
+      ? Math.max(0.68, vw / 500)
+      : Math.min(vw / 740, 1.25) * tvBoost;
     const planeX = lerp(isStackedLayout ? vw * 0.36 : vw * 0.34, isStackedLayout ? vw * 0.72 : vw * 0.68, airProgress);
     const planeY = lerp(isStackedLayout ? vh * 0.48 : vh * 0.68, isStackedLayout ? vh * 0.26 : vh * 0.30, airProgress);
     const planeAngle = Math.PI * 0.22;
@@ -391,9 +399,11 @@ function render(nowMs) {
   if (outcomeBgAlpha > 0.01) {
     drawCreamBackdrop(ctx, vw, vh, outcomeBgAlpha);
     const stackProgress = smoothstep(0.84, 0.96, p);
-    const craneScale = isStackedLayout ? portraitFit * 0.8 : landscapeFit * 1.08;
+    const craneScale = isStackedLayout
+      ? Math.max(0.56, vw / 590)
+      : Math.min(vw / 980, 1.0) * tvBoost;
     const craneX = isStackedLayout ? vw * 0.48 : vw * 0.31;
-    const groundY = isStackedLayout ? vh * 0.91 : vh * 0.88;
+    const groundY = isStackedLayout ? vh * 0.90 : vh * 0.88;
     drawReachStackerScene(ctx, craneX, groundY, craneScale, stackProgress, outcomeBgAlpha);
   }
 
