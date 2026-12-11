@@ -141,19 +141,20 @@ body.theme-dark .site-header {
 }
 
 .brand-logo {
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
   object-fit: cover;
   flex-shrink: 0;
   display: block;
+  border: 1px solid rgba(234, 166, 177, 0.45);
   box-shadow: 0 4px 14px rgba(18, 13, 14, 0.28);
 }
 
 .footer-brand-logo {
-  width: 58px;
-  height: 58px;
-  border-radius: 14px;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
 }
 
 .brand-text {
@@ -1029,12 +1030,13 @@ body.theme-dark .scroll-ring-btn {
 }
 
 .modal-logo {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  width: 62px;
+  height: 62px;
+  border-radius: 15px;
   object-fit: cover;
   flex-shrink: 0;
   display: block;
+  border: 1px solid rgba(234, 166, 177, 0.45);
   box-shadow: 0 6px 18px rgba(18, 13, 14, 0.22);
 }
 
